@@ -2,7 +2,7 @@
 
 namespace PinaTime\Types;
 
-use Pina\Controls\FormControl;
+use Pina\Controls\Form\FormControl;
 use Pina\Data\Field;
 use PinaTime\TimeZone;
 use Pina\Types\EnumType;

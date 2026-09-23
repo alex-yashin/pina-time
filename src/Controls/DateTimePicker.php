@@ -5,7 +5,7 @@ namespace PinaTime\Controls;
 
 
 use Pina\App;
-use Pina\Controls\FormInput;
+use Pina\Controls\Form\FormInput;
 
 class DateTimePicker extends FormInput
 {
@@ -27,7 +27,7 @@ class DateTimePicker extends FormInput
         $this->hasTime = $hasTime;
     }
 
-    protected function draw()
+    protected function draw(): string
     {
         //https://robinherbots.github.io/Inputmask/#/documentation/datetime
         App::assets()->addScript("/vendor/inputmask/inputmask.min.js");

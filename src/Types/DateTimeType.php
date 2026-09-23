@@ -4,7 +4,7 @@ namespace PinaTime\Types;
 
 use Pina\App;
 use Pina\Config;
-use Pina\Controls\FormControl;
+use Pina\Controls\Form\FormControl;
 use PinaTime\Controls\DateTimePicker;
 use Pina\Types\StringType;
 use Pina\Data\Field;
