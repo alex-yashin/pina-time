@@ -2,6 +2,7 @@
 
 namespace PinaTime\Types;
 
+use DateTimeZone;
 use Exception;
 use Pina\App;
 use Pina\Config;
@@ -58,12 +59,13 @@ class DateType extends DateTimeType
             return $value;
         }
 
-        /** @var DateTime $d */
-        $d = DateTime::createFromFormat($this->userFormat, $value);
-        $d->setTime(0, 0, 0, 0);
+        // дата не переводится между зонами, поэтому разбирается в зоне PHP по умолчанию
+        $d = DateTime::createFromCustomFormat($this->userFormat, $value, new DateTimeZone(date_default_timezone_get()));
         if (empty($d)) {
             throw new ValidateException(__("Укажите корректную дату"));
         }
+        $d->setTime(0, 0, 0, 0);
+
         return $d->format($this->serverFormat);
     }
 

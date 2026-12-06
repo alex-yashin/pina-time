@@ -36,21 +36,30 @@ class DateTime extends \DateTime
         return $this->format($fDate.' '.$fTime);
     }
 
-    public static function createFromUserFormat($format, $datetime): DateTime
+    public static function createFromUserFormat($format, $datetime): ?DateTime
     {
         $tz = static::getUserTimeZone();
         return static::createFromCustomFormat($format, $datetime, $tz);
     }
 
-    public static function createFromServerFormat($format, $datetime): DateTime
+    public static function createFromServerFormat($format, $datetime): ?DateTime
     {
         $tz = static::getServerTimeZone();
         return static::createFromCustomFormat($format, $datetime, $tz);
     }
 
-    public static function createFromCustomFormat($format, $datetime, DateTimeZone $tz): DateTime
+    /**
+     * null, если строка не соответствует формату или содержит несуществующую дату
+     */
+    public static function createFromCustomFormat($format, $datetime, DateTimeZone $tz): ?DateTime
     {
         $dt = static::createFromFormat($format, $datetime, $tz);
+        // вне строгого режима PHP переносит переполнение (32.13.2026 -> 01.02.2027) и сообщает об этом только предупреждением
+        $errors = static::getLastErrors();
+        if (false === $dt || (is_array($errors) && ($errors['warning_count'] > 0 || $errors['error_count'] > 0))) {
+            return null;
+        }
+
         return static::createFromDateTimeInterface($dt);
     }
 
